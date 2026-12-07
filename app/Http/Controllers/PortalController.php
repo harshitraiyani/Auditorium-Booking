@@ -17,6 +17,12 @@ class PortalController extends Controller
         return Auth::guard('customer')->user();
     }
 
+    // Public home page: the auditoriums
+    public function welcome()
+    {
+        return view('home', ['auditoriums' => Auditorium::orderBy('name')->get()]);
+    }
+
     // My bookings
     public function home()
     {
