@@ -13,7 +13,8 @@ class CustomerAuth
     public function handle(Request $request, Closure $next): Response
     {
         if (! Auth::guard('customer')->check()) {
-            return redirect()->route('portal.login');
+            return redirect()->guest(route('login'))
+                ->with('info', 'Please login or register to continue.');
         }
 
         return $next($request);
