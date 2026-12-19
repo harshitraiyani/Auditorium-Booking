@@ -25,7 +25,7 @@ class AuthController extends Controller
             Auth::guard('customer')->logout();
             $request->session()->regenerate();
 
-            return redirect()->intended(route('bookings.index'));
+            return redirect()->intended(route('dashboard'));
         }
 
         // 2. Is it a customer? (customers table)
