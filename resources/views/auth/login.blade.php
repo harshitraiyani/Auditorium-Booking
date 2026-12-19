@@ -3,7 +3,7 @@
 <div class="row justify-content-center">
     <div class="col-md-5">
         <div class="card">
-            <div class="card-header">Admin Login</div>
+            <div class="card-header"><i class="bi bi-box-arrow-in-right me-2"></i>Login</div>
             <div class="card-body">
                 <form action="{{ route('login') }}" method="POST">
                     @csrf
@@ -20,6 +20,8 @@
                         @error('password')<div class="invalid-feedback">{{ $message }}</div>@enderror
                     </div>
                     <button class="btn btn-primary">Login</button>
+                    <a href="{{ route('register') }}" class="btn btn-link">New customer? Register</a>
+                    <div class="mt-2"><a href="{{ route('password.request') }}" class="small">Forgot password?</a></div>
                 </form>
             </div>
         </div>
