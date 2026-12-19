@@ -1,8 +1,14 @@
 @extends('layouts.app')
 @section('content')
-<h4>Booking Report</h4>
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-3">
+    <h4 class="mb-0">Booking Report</h4>
+    <div class="no-print d-flex gap-2">
+        <a href="{{ route('reports.export', request()->query()) }}" class="btn btn-success"><i class="bi bi-file-earmark-excel me-1"></i>Download Excel (CSV)</a>
+        <button type="button" onclick="window.print()" class="btn btn-outline-secondary"><i class="bi bi-printer me-1"></i>Print / Save as PDF</button>
+    </div>
+</div>
 
-<form method="GET" action="{{ route('reports.index') }}" class="row g-3 mb-4">
+<form method="GET" action="{{ route('reports.index') }}" class="row g-3 mb-4 no-print">
     <div class="col-md-3">
         <label class="form-label">From</label>
         <input type="date" name="from" value="{{ request('from') }}"
