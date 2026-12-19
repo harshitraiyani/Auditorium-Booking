@@ -1,11 +1,11 @@
-@extends('layouts.portal')
+@extends('layouts.app')
 @section('content')
 <div class="row justify-content-center">
     <div class="col-md-6">
         <div class="card">
             <div class="card-header">Customer Registration</div>
             <div class="card-body">
-                <form action="{{ route('portal.register') }}" method="POST">
+                <form action="{{ route('register') }}" method="POST">
                     @csrf
         <div class="mb-3">
             <label class="form-label">Name</label>
@@ -32,7 +32,7 @@
                         <input type="password" name="password_confirmation" class="form-control">
                     </div>
                     <button class="btn btn-primary">Register</button>
-                    <a href="{{ route('portal.login') }}" class="btn btn-link">I already have an account</a>
+                    <a href="{{ route('login') }}" class="btn btn-link">I already have an account</a>
                 </form>
             </div>
         </div>
