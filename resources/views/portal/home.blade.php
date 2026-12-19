@@ -1,4 +1,4 @@
-@extends('layouts.portal')
+@extends('layouts.app')
 @section('content')
 <div class="d-flex justify-content-between mb-3">
     <h4>My Bookings</h4>
@@ -22,11 +22,14 @@
             <td>{{ number_format($b->paid_amount, 2) }}</td>
             <td>{{ number_format($b->balance, 2) }}</td>
             <td>
-                <span class="badge bg-{{ ['pending' => 'warning', 'confirmed' => 'success', 'cancelled' => 'secondary'][$b->status] }}">
+                <span class="badge {{ ['pending' => 'bg-warning text-dark', 'confirmed' => 'bg-success', 'cancelled' => 'bg-secondary'][$b->status] }}">
                     {{ $b->status == 'pending' ? 'Pending (waiting for admin)' : ucfirst($b->status) }}
                 </span>
             </td>
             <td>
+                @if($b->status === 'confirmed')
+                    <a href="{{ route('portal.bookings.confirmation', $b) }}" class="btn btn-sm btn-outline-secondary mb-1"><i class="bi bi-printer"></i> Confirmation</a>
+                @endif
                 @if(in_array($b->status, ['pending', 'confirmed']) && $b->event_date >= date('Y-m-d'))
                     <form action="{{ route('portal.bookings.cancel', $b) }}" method="POST"
                           onsubmit="return confirm('Cancel this booking?')">
