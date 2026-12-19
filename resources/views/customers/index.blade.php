@@ -4,6 +4,7 @@
     <h4>All Customers</h4>
     <a href="{{ route('customers.create') }}" class="btn btn-primary">+ New Customer</a>
 </div>
+@include('partials.search', ['action' => route('customers.index'), 'placeholder' => 'Search by name, email or phone'])
 <table class="table table-bordered">
     <thead><tr><th>#</th><th>Name</th><th>Email</th><th>Phone</th><th>Bookings</th><th>Action</th></tr></thead>
     <tbody>
