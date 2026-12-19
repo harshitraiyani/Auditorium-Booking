@@ -5,30 +5,11 @@ namespace App\Http\Controllers;
 use App\Models\Customer;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Log;
 
+// Customer registration (login and logout are in AuthController)
 class CustomerAuthController extends Controller
 {
-    public function showLogin()
-    {
-        return view('portal.login');
-    }
-
-    public function login(Request $request)
-    {
-        $credentials = $request->validate([
-            'email'    => 'required|email',
-            'password' => 'required',
-        ]);
-
-        if (Auth::guard('customer')->attempt($credentials)) {
-            $request->session()->regenerate();
-
-            return redirect()->route('portal.home');
-        }
-
-        return back()->withErrors(['email' => 'Invalid email or password.'])->onlyInput('email');
-    }
-
     public function showRegister()
     {
         return view('portal.register');
@@ -45,18 +26,15 @@ class CustomerAuthController extends Controller
 
         $customer = Customer::create($data);
 
+        try {
+            $customer->sendEmailVerificationNotification();
+        } catch (\Throwable $e) {
+            Log::warning('Email could not be sent: ' . $e->getMessage());
+        }
+
         Auth::guard('customer')->login($customer);
         $request->session()->regenerate();
 
-        return redirect()->route('portal.home')->with('success', 'Your account has been created.');
-    }
-
-    public function logout(Request $request)
-    {
-        Auth::guard('customer')->logout();
-        $request->session()->invalidate();
-        $request->session()->regenerateToken();
-
-        return redirect()->route('portal.login');
+        return redirect()->intended(route('portal.home'))->with('success', 'Your account has been created.');
     }
 }
