@@ -1,4 +1,4 @@
-@extends('layouts.portal')
+@extends('layouts.app')
 @section('content')
 <h4 class="mb-3">Check Availability</h4>
 <form method="GET" action="{{ route('portal.availability') }}" class="row g-3 mb-4">
