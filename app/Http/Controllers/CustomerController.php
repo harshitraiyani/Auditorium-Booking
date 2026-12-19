@@ -8,9 +8,13 @@ use Illuminate\Validation\Rule;
 
 class CustomerController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        $customers = Customer::withCount('bookings')->orderBy('name')->paginate(10);
+        $customers = Customer::withCount('bookings')
+            ->when($request->q, fn ($query, $q) => $query->where(function ($w) use ($q) {
+                $w->where('name', 'like', "%$q%")->orWhere('email', 'like', "%$q%")->orWhere('phone', 'like', "%$q%");
+            }))
+            ->orderBy('name')->paginate(10)->withQueryString();
 
         return view('customers.index', compact('customers'));
     }
@@ -54,6 +58,8 @@ class CustomerController extends Controller
     {
         if (empty($data['password'])) {
             unset($data['password']);
+        } else {
+            $data['email_verified_at'] = now();   // the admin trusts this customer
         }
 
         return $data;
