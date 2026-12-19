@@ -4,6 +4,7 @@
     <h4>All Event Types</h4>
     <a href="{{ route('event-types.create') }}" class="btn btn-primary">+ New Event Type</a>
 </div>
+@include('partials.search', ['action' => route('event-types.index'), 'placeholder' => 'Search by name'])
 <table class="table table-bordered">
     <thead><tr><th>#</th><th>Name</th><th>Description</th><th>Bookings</th><th>Action</th></tr></thead>
     <tbody>
