@@ -7,6 +7,10 @@ use App\Models\Auditorium;
 use App\Models\Booking;
 use App\Models\EventType;
 use App\Models\Payment;
+use App\Mail\BookingRequestReceived;
+use App\Mail\BookingStatusChanged;
+use App\Mail\NewBookingRequest;
+use App\Support\MailSender;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
@@ -81,7 +85,10 @@ class PortalController extends Controller
             Auditorium::findOrFail($data['auditorium_id']), $data['start_time'], $data['end_time']
         );
 
-        Booking::create($data);
+        $booking = Booking::create($data);
+
+        MailSender::send($this->customer()->email, new BookingRequestReceived($booking));
+        MailSender::send(config('booking.admin_email'), new NewBookingRequest($booking));
 
         return redirect()->route('portal.home')
             ->with('success', 'Booking request sent. It will be confirmed by the admin.');
@@ -96,8 +103,40 @@ class PortalController extends Controller
         }
 
         $booking->update(['status' => 'cancelled']);
+        MailSender::send($this->customer()->email, new BookingStatusChanged($booking));
 
         return back()->with('success', 'Booking cancelled.');
+    }
+
+    // My profile
+    public function profile()
+    {
+        return view('portal.profile', ['customer' => $this->customer()]);
+    }
+
+    public function updateProfile(Request $request)
+    {
+        $data = $request->validate([
+            'name'    => 'required|string|max:100',
+            'phone'   => 'required|digits_between:10,15',
+            'address' => 'nullable|string|max:255',
+        ]);
+
+        $this->customer()->update($data);   // the email cannot be changed here
+
+        return back()->with('success', 'Profile updated.');
+    }
+
+    public function updatePassword(Request $request)
+    {
+        $request->validate([
+            'current_password' => 'required|current_password:customer',
+            'password'         => 'required|string|min:6|confirmed',
+        ]);
+
+        $this->customer()->update(['password' => $request->password]);   // saved hashed
+
+        return back()->with('success', 'Password changed.');
     }
 
     public function payments()
