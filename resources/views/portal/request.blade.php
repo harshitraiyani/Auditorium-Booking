@@ -1,4 +1,4 @@
-@extends('layouts.portal')
+@extends('layouts.app')
 @section('content')
 <h4>Request a Booking</h4>
 <p class="text-muted">The amount is calculated from the hours and the price per hour. Your request stays
