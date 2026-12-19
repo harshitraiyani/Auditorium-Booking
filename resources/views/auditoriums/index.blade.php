@@ -4,6 +4,7 @@
     <h4>All Auditoriums</h4>
     <a href="{{ route('auditoriums.create') }}" class="btn btn-primary">+ New Auditorium</a>
 </div>
+@include('partials.search', ['action' => route('auditoriums.index'), 'placeholder' => 'Search by name or location'])
 <table class="table table-bordered">
     <thead><tr><th>#</th><th>Name</th><th>Capacity</th><th>Location</th><th>Price / Hour</th><th>Bookings</th><th>Action</th></tr></thead>
     <tbody>
