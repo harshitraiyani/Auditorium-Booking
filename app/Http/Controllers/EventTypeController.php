@@ -8,9 +8,11 @@ use Illuminate\Validation\Rule;
 
 class EventTypeController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        $eventTypes = EventType::withCount('bookings')->orderBy('name')->paginate(10);
+        $eventTypes = EventType::withCount('bookings')
+            ->when($request->q, fn ($query, $q) => $query->where('name', 'like', "%$q%"))
+            ->orderBy('name')->paginate(10)->withQueryString();
 
         return view('event_types.index', compact('eventTypes'));
     }
