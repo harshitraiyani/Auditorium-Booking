@@ -32,7 +32,11 @@ class PasswordResetController extends Controller
         }
 
         // The same answer for every email, so nobody can find out who is registered
-        return back()->with('success', 'If this email is registered, a password reset link has been sent to it.');
+        $note = in_array(config('mail.default'), ['log', 'array'])
+            ? ' (Mail is set to "log": nothing is delivered, open storage/logs/laravel.log to see the email and its link.)'
+            : '';
+
+        return back()->with('success', 'If this email is registered, a password reset link has been sent to it.' . $note);
     }
 
     public function showReset(Request $request, string $token)
