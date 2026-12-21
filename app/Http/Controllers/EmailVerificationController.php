@@ -27,9 +27,19 @@ class EmailVerificationController extends Controller
             $customer->sendEmailVerificationNotification();
         } catch (\Throwable $e) {
             Log::warning('Email could not be sent: ' . $e->getMessage());
+
+            return back()->with('error', 'The email could not be sent. Please check the mail settings (MAIL_...) in the .env file.');
         }
 
-        return back()->with('success', 'A new verification link has been sent to your email.');
+        return back()->with('success', 'A new verification link has been sent to your email.' . $this->logModeNote());
+    }
+
+    // While MAIL_MAILER=log the emails are only written into a file, so tell the user where to look
+    private function logModeNote(): string
+    {
+        return in_array(config('mail.default'), ['log', 'array'])
+            ? ' (Mail is set to "log": nothing is delivered, open storage/logs/laravel.log to see the email and its link.)'
+            : '';
     }
 
     // Opened from the link in the email (the link is signed, so it cannot be changed)
