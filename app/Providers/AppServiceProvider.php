@@ -21,6 +21,7 @@ class AppServiceProvider extends ServiceProvider
         config([
             'auth.guards.customer'     => ['driver' => 'session', 'provider' => 'customers'],
             'auth.providers.customers' => ['driver' => 'eloquent', 'model' => Customer::class],
+            'auth.passwords.customers' => ['provider' => 'customers', 'table' => 'password_reset_tokens', 'expire' => 60, 'throttle' => 60],
         ]);
     }
 }
